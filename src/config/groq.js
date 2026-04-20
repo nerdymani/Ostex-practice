@@ -1,8 +1,9 @@
 const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions'
 const MODEL = 'llama-3.3-70b-versatile'
+const DEFAULT_KEY = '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'
 
 export function getApiKey() {
-  return localStorage.getItem('groq_api_key') || ''
+  return localStorage.getItem('groq_api_key') || DEFAULT_KEY
 }
 
 export function setApiKey(key) {

@@ -74,6 +74,38 @@ export default function Settings() {
 
   const maskedKey = apiKey ? `gsk_${'•'.repeat(24)}${apiKey.slice(-4)}` : ''
 
+  const exportKey = () => {
+    if (!apiKey) return
+    const blob = new Blob([JSON.stringify({ groq_api_key: apiKey.trim() }, null, 2)], { type: 'application/json' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = 'ostex-dawa-key.json'
+    a.click()
+    URL.revokeObjectURL(url)
+    addToast('API key exported', 'success')
+  }
+
+  const importKey = (e) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+    const reader = new FileReader()
+    reader.onload = (ev) => {
+      try {
+        const parsed = JSON.parse(ev.target.result)
+        const key = parsed.groq_api_key
+        if (!key || !key.startsWith('gsk_')) throw new Error('Invalid key file')
+        setApiKeyState(key)
+        setApiKey(key)
+        addToast('API key imported successfully', 'success')
+      } catch {
+        addToast('Invalid key file', 'error')
+      }
+    }
+    reader.readAsText(file)
+    e.target.value = ''
+  }
+
   return (
     <div className="max-w-2xl mx-auto animate-fade-in">
       <div className="mb-6">
@@ -109,13 +141,22 @@ export default function Settings() {
             </div>
           )}
 
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <Button variant="outline" size="sm" onClick={testConn} loading={testing}>
               <RefreshIcon size={13} /> {t('settings.testConnection')}
             </Button>
             <Button variant="primary" size="sm" onClick={saveKey}>
               Save Key
             </Button>
+            <Button variant="white" size="sm" onClick={exportKey} disabled={!apiKey}>
+              <DownloadIcon size={13} /> Export Key
+            </Button>
+            <label className="cursor-pointer">
+              <input type="file" accept=".json" className="hidden" onChange={importKey} />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border border-navy-200 bg-white text-navy hover:bg-navy-50 transition-colors">
+                <RefreshIcon size={13} /> Import Key
+              </span>
+            </label>
           </div>
         </div>
 

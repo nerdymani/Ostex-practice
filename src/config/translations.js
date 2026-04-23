@@ -144,7 +144,7 @@ const t = {
       allergies: 'Mzio Unaojulikana', chronicConditions: 'Magonjwa ya Kudumu',
       currentMedications: 'Dawa Anazotumia Sasa',
       pregnancyStatus: 'Hali ya Ujauzito',
-      male: 'Mke', female: 'Mwanamke', other: 'Nyingine',
+      male: 'Mwanaume', female: 'Mwanamke', other: 'Nyingine',
       yes: 'Ndiyo', no: 'Hapana', unknown: 'Haijulikani',
       chiefComplaint: 'Malalamiko Makuu', duration: 'Muda',
       vitalSigns: 'Ishara za Uhai', symptoms: 'Dalili Kuu',

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, Fragment } from 'react'
 import ConfidenceBar from '../ui/ConfidenceBar'
 import Badge from '../ui/Badge'
 import { ChevronDownIcon, ChevronUpIcon } from '../ui/Icons'
@@ -23,9 +23,8 @@ export default function DifferentialTable({ differentials = [] }) {
         </thead>
         <tbody>
           {differentials.map((dx, i) => (
-            <>
+            <Fragment key={i}>
               <tr
-                key={i}
                 className={`border-t border-navy-100 cursor-pointer hover:bg-navy-50 transition-colors ${expanded === i ? 'bg-navy-50' : ''}`}
                 onClick={() => setExpanded(expanded === i ? null : i)}
               >
@@ -41,7 +40,7 @@ export default function DifferentialTable({ differentials = [] }) {
                 </td>
               </tr>
               {expanded === i && (
-                <tr key={`exp-${i}`} className="bg-navy-50 border-t border-navy-100">
+                <tr className="bg-navy-50 border-t border-navy-100">
                   <td colSpan={4} className="px-4 py-4">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <FeatureList label="✓ Supporting Features" items={dx.supporting_features || []} variant="green" />
@@ -50,7 +49,7 @@ export default function DifferentialTable({ differentials = [] }) {
                   </td>
                 </tr>
               )}
-            </>
+            </Fragment>
           ))}
         </tbody>
       </table>

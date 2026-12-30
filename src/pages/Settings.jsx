@@ -225,7 +225,7 @@ export default function Settings() {
           </div>
           <div className="flex justify-between">
             <span className="text-gray-500">Model</span>
-            <span className="font-semibold text-navy">Llama 3.3 70B (Groq)</span>
+            <span className="font-semibold text-navy">GPT OSS 120B (Groq)</span>
           </div>
           <div className="flex justify-between">
             <span className="text-gray-500">Company</span>

@@ -1,6 +1,7 @@
 const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions'
-const MODEL = 'llama-3.3-70b-versatile'
+// const MODEL = 'llama-3.3-70b-versatile'
 const DEFAULT_KEY = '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'
+const MODEL = 'openai/gpt-oss-20b'
 
 export function getApiKey() {
   return localStorage.getItem('groq_api_key') || DEFAULT_KEY
@@ -34,9 +35,7 @@ export async function callGroq(systemPrompt, userMessage) {
 
   if (!res.ok) {
     const err = await res.json().catch(() => ({}))
-    const msg = err?.error?.message || `HTTP ${res.status}`
-    if (res.status === 401) throw new Error('INVALID_API_KEY')
-    throw new Error(msg)
+    throw new Error(err?.error?.message || `HTTP ${res.status}`)
   }
 
   const data = await res.json()
